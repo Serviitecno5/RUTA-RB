@@ -1,0 +1,17 @@
+{
+  "name": "Hoja de ruta · RB Comisiones",
+  "short_name": "Ruta RB",
+  "description": "Paradas, retiros, cobros y caja del día. Funciona sin conexión y se sincroniza con la planilla.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#a90c13",
+  "theme_color": "#c8101a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

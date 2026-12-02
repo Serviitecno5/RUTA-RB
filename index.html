@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c8101a">
+<title>Hoja de ruta · RB Comisiones</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ruta RB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800;1,900&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* RB: banda roja con rayas, letra gruesa en cursiva, etiquetas inclinadas, tarjetas blancas */
+  --red: #d8141b;
+  --red-dark: #a00d13;
+  --paper: #f1f1f1;
+  --sheet: #ffffff;
+  --ink: #151515;
+  --ink-soft: #626262;
+  --rule: #e3e3e3;
+  --ok: #138a4e;
+  --warn: #c56a00;
+  --chip: #f2f2f2;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "Barlow", "Segoe UI", Roboto, system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --red: #e3242b; --red-dark: #a30f15; --paper: #0b0b0b; --sheet: #191919; --ink: #f3f3f3; --ink-soft: #a6a6a6;
+    --rule: #2d2d2d; --ok: #3cc47f; --warn: #f0a23a; --chip: #262626; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --red: #e3242b; --red-dark: #a30f15; --paper: #0b0b0b; --sheet: #191919; --ink: #f3f3f3; --ink-soft: #a6a6a6;
+  --rule: #2d2d2d; --ok: #3cc47f; --warn: #f0a23a; --chip: #262626; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.4; font-weight: 500; -webkit-text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+/* banda roja */
+.top {
+  position: sticky; top: 0; z-index: 5; color: #fff;
+  background:
+    repeating-linear-gradient(118deg, rgba(255,255,255,.055) 0 26px, transparent 26px 60px),
+    linear-gradient(100deg, #c40f17 0%, #a90c13 100%);
+  box-shadow: 0 2px 10px rgba(0,0,0,.25);
+}
+.top .row { max-width: 820px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.badge {
+  background: #e7181f; border-radius: 10px; padding: 3px 12px 4px; transform: skewX(-8deg);
+  box-shadow: 0 3px 10px rgba(0,0,0,.28); text-align: center; line-height: 1;
+}
+.badge b { display: block; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 34px; letter-spacing: -.5px; }
+.badge span { display: block; font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 10.5px; letter-spacing: .3px; }
+.ttl { line-height: .95; }
+.ttl b { display: block; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 30px; text-transform: uppercase; letter-spacing: .2px; }
+.ttl span { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .6px; opacity: .85; }
+.datenav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.datenav button { border: 0; background: rgba(255,255,255,.16); color: #fff; border-radius: 10px; min-width: 42px; height: 42px; font-size: 22px; font-weight: 700; }
+.datenav .datelabel { background: #fff; color: var(--red-dark); font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 20px; padding: 0 12px; min-width: 124px; text-transform: uppercase; transform: skewX(-8deg); }
+.datelabel small { display: block; font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: 10px; text-transform: none; color: var(--ink-soft); line-height: 1; }
+.sync { width: 100%; font-size: 12px; display: flex; align-items: center; gap: 6px; opacity: .92; }
+.sync i { width: 8px; height: 8px; border-radius: 50%; background: #fff; opacity: .6; display: inline-block; }
+.sync.ok i { background: #6df0a8; opacity: 1; }
+.sync.warn i { background: #ffd166; opacity: 1; }
+
+.wrap { max-width: 820px; margin: 0 auto; padding: 0 16px 120px; }
+
+/* resumen */
+.resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 14px 0 4px; }
+.stat { background: var(--sheet); border-radius: 12px; padding: 8px 12px 9px; border-left: 4px solid var(--rule); }
+.stat b { display: block; font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: 28px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--ink-soft); }
+.stat.warn { border-left-color: var(--warn); }
+.stat.warn b { color: var(--warn); }
+.stat.caja { background: var(--red); color: #fff; border-left-color: var(--red-dark); }
+.stat.caja span { color: rgba(255,255,255,.85); }
+
+/* tarjetas */
+.card { background: var(--sheet); border-radius: 14px; padding: 12px 14px 8px; margin-top: 12px; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+.card h2 { margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 500; }
+.tagloc {
+  display: inline-block; background: var(--red); color: #fff; font-family: var(--font-display); font-style: italic; font-weight: 800;
+  font-size: 23px; text-transform: uppercase; letter-spacing: .3px; padding: 1px 14px 2px; transform: skewX(-10deg); border-radius: 6px; line-height: 1.2;
+}
+.tagloc.dark { background: var(--ink); color: var(--sheet); }
+.card h2 small { font-size: 13px; color: var(--ink-soft); }
+.card h2 .add { margin-left: auto; }
+.btn { border: 2px solid var(--rule); background: var(--sheet); border-radius: 10px; padding: 7px 12px; min-height: 42px; font-weight: 700; font-size: 14px; }
+.btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--red); border-color: color-mix(in srgb, var(--red) 40%, transparent); }
+.btn.small { min-height: 36px; padding: 4px 12px; font-size: 13px; }
+.btn.add { border-color: var(--red); color: var(--red); background: transparent; }
+.card.mini { padding: 9px 14px; }
+.card.mini .tagloc { font-size: 19px; }
+
+ul.items { list-style: none; margin: 8px 0 0; padding: 0; }
+.it { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-top: 1px solid var(--rule); min-height: 46px; }
+.chk { flex: 0 0 28px; width: 28px; height: 28px; border: 2.5px solid var(--ink); border-radius: 6px; background: transparent; padding: 0; display: grid; place-items: center; color: var(--red); }
+.chk svg { width: 22px; height: 22px; opacity: 0; }
+.it.done .chk { border-color: var(--red); }
+.it.done .chk svg { opacity: 1; }
+.body { flex: 1 1 auto; min-width: 0; text-align: left; background: none; border: 0; padding: 0; }
+.nm { font-weight: 700; font-size: 17px; overflow-wrap: anywhere; }
+.it.done .nm { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; color: var(--ink-soft); }
+.cm { font-size: 14px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 5px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; background: var(--chip); color: var(--ink-soft); }
+.tag.retiro { background: var(--ink); color: var(--sheet); }
+.tag.cobro { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.tag.pasado { background: transparent; border: 1px dashed var(--ink-soft); }
+.money { flex: 0 0 auto; border: 1.5px solid transparent; border-radius: 999px; padding: 4px 11px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; background: var(--chip); }
+.money.pend { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 55%, transparent); background: color-mix(in srgb, var(--warn) 9%, transparent); }
+.money.paid { color: var(--ok); background: color-mix(in srgb, var(--ok) 13%, transparent); }
+.money.no { color: var(--ink-soft); text-decoration: line-through; }
+.money small { font-weight: 500; }
+.empty { color: var(--ink-soft); font-size: 14px; margin: 6px 0 4px; }
+
+/* caja */
+.caja-total { margin-left: auto; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 34px; color: var(--red); font-variant-numeric: tabular-nums; }
+.lines { margin: 6px 0 0; }
+.line { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--rule); min-height: 44px; }
+.line .lbl { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.line .lbl small { color: var(--ink-soft); display: block; font-size: 13px; }
+.line .val { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.val.plus { color: var(--ok); }
+.val.minus { color: var(--red); }
+.line.sub { padding-left: 14px; }
+.x { border: 0; background: none; color: var(--ink-soft); width: 36px; height: 36px; border-radius: 8px; font-size: 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.cobro-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.cobro-row .who { flex: 1 1 auto; min-width: 0; }
+.cobro-row .who small { color: var(--ink-soft); display: block; font-size: 13px; }
+
+.foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.foot .btn { flex: 1 1 200px; }
+.banner { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border-left: 5px solid var(--warn); background: var(--sheet); font-size: 14px; }
+.toggle-otras { margin-top: 10px; }
+
+/* hojitas */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
+.overlay[hidden] { display: none; }
+.dlg { background: var(--sheet); color: var(--ink); width: 100%; max-width: 560px; max-height: 92%; overflow: auto; border-radius: 18px 18px 0 0; padding: 18px 16px 22px; border-top: 6px solid var(--red); }
+@media (min-width: 640px) { .overlay { align-items: center; } .dlg { border-radius: 18px; } }
+.dlg h3 { margin: 0 0 12px; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 28px; text-transform: uppercase; line-height: 1.05; text-wrap: balance; }
+.fld { display: grid; gap: 4px; margin-bottom: 12px; }
+.fld label, .fld .lab { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.fld input, .fld select, .fld textarea { width: 100%; border: 2px solid var(--rule); border-radius: 10px; padding: 9px 12px; background: var(--paper); min-height: 46px; font-size: 16px; }
+.fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--red); outline: none; }
+.fld textarea { min-height: 70px; resize: vertical; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { border: 2px solid var(--rule); background: var(--paper); border-radius: 999px; padding: 6px 12px; font-size: 14px; min-height: 40px; font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--red); color: #fff; border-color: var(--red); }
+.dlg .actions { justify-content: flex-end; margin-top: 16px; }
+.dlg .actions .left { margin-right: auto; }
+.hint { font-size: 13px; color: var(--ink-soft); margin: -6px 0 12px; }
+.locrow { display: flex; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.locrow .nm2 { flex: 1 1 auto; font-weight: 700; }
+.locrow label { font-size: 13px; color: var(--ink-soft); display: flex; align-items: center; gap: 4px; }
+.locrow input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--red); }
+.mini-btn { border: 2px solid var(--rule); background: var(--paper); border-radius: 8px; width: 36px; height: 36px; font-weight: 700; }
+.copybox { width: 100%; min-height: 220px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; border: 2px solid var(--rule); border-radius: 10px; padding: 10px; background: var(--paper); }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--sheet); padding: 10px 16px; border-radius: 12px; font-size: 14px; z-index: 30; max-width: calc(100% - 32px); box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+.toast[hidden] { display: none; }
+
+/* mover paradas (mantener apretado) */
+.it { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.it.arrastrando { position: fixed; z-index: 15; background: var(--sheet); box-shadow: 0 10px 28px rgba(0,0,0,.28); border-radius: 10px; padding-left: 8px; padding-right: 8px; border: 2px solid var(--red); pointer-events: none; }
+.hueco { border: 2px dashed var(--red); border-radius: 10px; background: color-mix(in srgb, var(--red) 6%, transparent); list-style: none; }
+.ayuda-orden { font-size: 13px; color: var(--ink-soft); margin: 10px 2px 0; }
+body.moviendo { overflow: hidden; }
+
+@media (max-width: 560px) {
+  .resumen { grid-template-columns: repeat(2, 1fr); }
+  .ttl b { font-size: 25px; }
+  .badge b { font-size: 28px; }
+  .datenav { margin-left: 0; width: 100%; }
+  .datenav .datelabel { flex: 1; }
+}
+@media (prefers-reduced-motion: no-preference) { .chk svg { transition: opacity .12s; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <div class="badge" aria-hidden="true"><b>RB</b><span>COMISIONES</span></div>
+    <div class="ttl"><b>Hoja de ruta</b><span>Rápido · Seguro · Puntual</span></div>
+    <nav class="datenav" aria-label="Día">
+      <button type="button" data-act="prev" aria-label="Día anterior">‹</button>
+      <button type="button" data-act="today" class="datelabel" id="datelabel">…</button>
+      <button type="button" data-act="next" aria-label="Día siguiente">›</button>
+    </nav>
+    <div class="sync" id="sync"><i></i><span>Cargando…</span></div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title"></div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   Hoja de ruta · RB Comisiones
+   Con Google (Apps Script): los datos van a la planilla y se ven en la PC
+   y en el celular. Abierto como archivo suelto: modo local (sólo en este
+   dispositivo).
+===================================================================== */
+
+const S = { fecha: isoHoy(), locs: [], items: [], movs: [], dia: null, deben: [], ver: "", cargado: false, error: false, otras: false, enTelefono: false };
+
+/* ---------- utilidades ---------- */
+function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function isoHoy() { return iso(new Date()); }
+function sumarDias(s, n) { const [y, m, d] = s.split("-").map(Number); return iso(new Date(y, m - 1, d + n)); }
+const DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+function fechaCorta(s) { const [y, m, d] = String(s).split("-").map(Number); const dt = new Date(y, m - 1, d); return DIAS[dt.getDay()] + " " + String(d).padStart(2, "0") + "/" + String(m).padStart(2, "0"); }
+function plata(n) { const v = Math.round(Number(n) || 0); return (v < 0 ? "-$ " : "$ ") + Math.abs(v).toLocaleString("es-AR"); }
+function parseMonto(s) {
+  s = String(s == null ? "" : s).trim().toLowerCase().replace(/\$|\s/g, "");
+  if (!s) return null;
+  let mult = 1;
+  if (s.endsWith("k")) { mult = 1000; s = s.slice(0, -1); }
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  const v = Number(s);
+  return isFinite(v) && s !== "" ? v * mult : NaN;
+}
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function norm(s) { return String(s || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+function titulo(s) { return String(s || "").trim().toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); }
+function nuevoId(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+const $ = s => document.querySelector(s);
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 3200); }
+
+/* =====================================================================
+   Datos: se guardan en el teléfono y se suben a la planilla cuando hay señal
+   - cache: lo último que se trajo de cada día (se ve sin conexión)
+   - cola: los cambios hechos sin subir todavía (se suben solos, en orden)
+===================================================================== */
+const ENGOOGLE = true; // (compatibilidad con el resto del código)
+const CFG_KEY = "rb_cfg", CACHE_KEY = "rb_cache_v1", COLA_KEY = "rb_cola_v1";
+function leerJSON(k, def) { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? def : v; } catch (e) { return def; } }
+function guardarJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+let cfg = leerJSON(CFG_KEY, { url: "", clave: "" });
+let clave = cfg.clave || "";
+let cache = leerJSON(CACHE_KEY, { dias: {}, locs: null, pendientes: [], ver: "", ultima: 0 });
+if (!cache.dias) cache.dias = {};
+let colaOps = leerJSON(COLA_KEY, []);
+function grabarCache() { if (!guardarJSON(CACHE_KEY, cache)) podarCache(); }
+function grabarCola() { guardarJSON(COLA_KEY, colaOps); }
+/* si el teléfono se queda sin lugar, se borran los días más viejos guardados (en la planilla siguen) */
+function podarCache() {
+  const dias = Object.keys(cache.dias).sort();
+  while (dias.length > 14) delete cache.dias[dias.shift()];
+  guardarJSON(CACHE_KEY, cache);
+}
+const LOCS_INICIALES = [["Rafaela", true], ["Lehmann", true], ["Sunchales", true], ["Aldao", true], ["Eusebia", true], ["Seeber", true], ["Ramona", true], ["Fraga", false], ["Vila", false], ["San Antonio", false]];
+function cajaDe(items, movs, dia) {
+  let caja = Number(dia && dia.cajaInicial) || 0;
+  items.forEach(i => { if (i.pago === "pagado" && (i.medio || "Efectivo") === "Efectivo") caja += Number(i.monto) || 0; });
+  movs.forEach(m => { caja += (m.tipo === "ingreso" ? 1 : -1) * (Number(m.monto) || 0); });
+  return caja;
+}
+
+/* llamada a la planilla (Apps Script) */
+async function llamar(fn, args) {
+  const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const t = ctl ? setTimeout(() => ctl.abort(), 25000) : null;
+  let r;
+  try {
+    r = await fetch(cfg.url, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ fn, args, clave: cfg.clave || "" }), signal: ctl ? ctl.signal : undefined });
+  } finally { if (t) clearTimeout(t); }
+  if (!r.ok) throw new Error("red " + r.status);
+  let j;
+  try { j = await r.json(); } catch (e) { const er = new Error("RESPUESTA"); er.server = true; throw er; }
+  if (!j.ok) { const er = new Error(j.error || "error"); er.server = true; throw er; }
+  return j.res;
+}
+const esClave = e => !!(e && e.server && /CLAVE/.test(e.message));
+const enLinea = () => navigator.onLine !== false;
+
+/* mostrar lo guardado en el teléfono para ese día */
+function mostrarCache(f) {
+  const c = cache.dias[f];
+  S.locs = (cache.locs || LOCS_INICIALES.map(([nombre, siempre]) => ({ nombre, siempre }))).map(l => ({ nombre: l.nombre, siempre: l.siempre !== false }));
+  if (c) { S.items = c.items || []; S.movs = c.movs || []; S.dia = c.dia || null; S.cargado = true; S.enTelefono = true; }
+  else { S.items = []; S.movs = []; S.dia = null; S.enTelefono = false; }
+  S.deben = (cache.pendientes || []).filter(i => i.fecha < f && i.pago === "pendiente" && Number(i.monto) > 0);
+}
+
+/* después de cada cambio: queda guardado en el teléfono */
+function aplicarLocal(fn, args) {
+  if (fn === "pasarPendientes") {
+    const [ids, desde, hasta] = args;
+    const viejo = cache.dias[desde];
+    if (viejo) {
+      const mov = (viejo.items || []).filter(i => ids.includes(i.id)).map(i => Object.assign({}, i, { fecha: hasta, pasadoDe: i.pasadoDe || desde }));
+      const dest = cache.dias[hasta] || (cache.dias[hasta] = { items: [], movs: [], dia: null });
+      dest.items = (dest.items || []).filter(i => !ids.includes(i.id)).concat(mov);
+    }
+  }
+  if (fn === "guardarItem") {
+    const it = args[0];
+    if (it.fecha !== S.fecha && cache.dias[it.fecha]) {
+      const d = cache.dias[it.fecha];
+      d.items = (d.items || []).filter(x => x.id !== it.id).concat([it]);
+    }
+    cache.pendientes = (cache.pendientes || []).filter(x => x.id !== it.id);
+    if (it.pago === "pendiente" && Number(it.monto) > 0) cache.pendientes.push(it);
+  }
+  if (fn === "borrarItem") cache.pendientes = (cache.pendientes || []).filter(x => x.id !== args[0]);
+  if (fn === "guardarLocs") cache.locs = args[0];
+  cache.dias[S.fecha] = { items: S.items, movs: S.movs, dia: S.dia };
+  grabarCache();
+}
+
+/* guardar un cambio: se ve al instante, queda en el teléfono y se sube cuando se pueda */
+function guardar(fn, ...args) {
+  aplicarLocal(fn, args);
+  colaOps.push({ qid: nuevoId("q"), fn, args: JSON.parse(JSON.stringify(args)) });
+  grabarCola();
+  setSync();
+  setTimeout(sincronizar, 50);
+  return Promise.resolve(true);
+}
+
+let sincronizando = false;
+async function sincronizar() {
+  if (sincronizando || !cfg.url || !colaOps.length) { setSync(); return; }
+  if (!enLinea()) { S.error = true; setSync(); return; }
+  sincronizando = true; setSync();
+  let ok = true;
+  try {
+    while (colaOps.length) {
+      const tanda = colaOps.slice(0, 25);
+      const r = await llamar("lote", tanda.map(o => ({ qid: o.qid, fn: o.fn, args: o.args })));
+      const hechos = new Set(r.hechos || []);
+      colaOps = colaOps.filter(o => !hechos.has(o.qid));
+      if (r.error) {
+        if (/CLAVE/.test(r.error)) { grabarCola(); ok = false; pedirClave(); break; }
+        // ese cambio no se puede guardar (dato roto): se descarta para no trabar los demás
+        colaOps = colaOps.filter(o => o.qid !== r.fallo);
+        toast("Un cambio no se pudo guardar en la planilla: " + r.error);
+      }
+      grabarCola();
+      if (r.ver) S.ver = r.ver;
+    }
+    S.error = false;
+  } catch (e) {
+    ok = false;
+    if (esClave(e)) pedirClave(); else S.error = true;
+  }
+  sincronizando = false;
+  setSync();
+  if (ok && !colaOps.length) cargar(true);
+}
+
+let pedido = 0;
+async function cargar(sinCache) {
+  const n = ++pedido, f = S.fecha;
+  if (!sinCache) { mostrarCache(f); render(); }
+  if (!cfg.url) { render(); if (!dlgClose) hojaConfig(true); return; }
+  if (colaOps.length) { sincronizar(); return; } // primero se suben los cambios; después se trae lo nuevo
+  if (!enLinea()) { S.error = true; render(); return; }
+  try {
+    const d = await llamar("datos", [f]);
+    if (n !== pedido || f !== S.fecha || colaOps.length) return;
+    cache.locs = d.locs || cache.locs;
+    cache.dias[f] = { items: d.items || [], movs: d.movs || [], dia: d.dia || null };
+    cache.pendientes = d.pendientes || d.deben || [];
+    cache.ver = d.ver; cache.ultima = Date.now();
+    grabarCache();
+    S.ver = d.ver; S.error = false;
+    mostrarCache(f);
+  } catch (e) {
+    if (esClave(e)) { pedirClave(); return; }
+    S.error = true;
+  }
+  render();
+}
+
+/* cada 30 s: sube lo pendiente y se fija si alguien cambió algo en otro equipo */
+async function revisarCambios() {
+  if (document.hidden || !cfg.url || arr) return;
+  if (colaOps.length) { sincronizar(); return; }
+  if (!enLinea() || !S.cargado) { setSync(); return; }
+  try { const v = await llamar("version", []); S.error = false; if (v !== S.ver && !colaOps.length) cargar(true); }
+  catch (e) { if (!esClave(e)) S.error = true; }
+  setSync();
+}
+setInterval(revisarCambios, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) revisarCambios(); });
+window.addEventListener("focus", revisarCambios);
+window.addEventListener("online", () => { S.error = false; setSync(); colaOps.length ? sincronizar() : cargar(true); });
+window.addEventListener("offline", () => { S.error = true; setSync(); });
+
+/* lo que quedó en la caja un día (para "usar lo de ayer") */
+async function cajaFinalApp(f) {
+  const c = cache.dias[f];
+  if (cfg.url && enLinea() && !colaOps.length) {
+    try { return await llamar("cajaFinal", [f]); } catch (e) { if (!c) throw e; }
+  }
+  if (!c) return null;
+  if (!(c.items || []).length && !(c.movs || []).length && !c.dia) return null;
+  return cajaDe(c.items || [], c.movs || [], c.dia);
+}
+
+function hora(ms) { const d = new Date(ms); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+function setSync() {
+  const el = $("#sync");
+  const n = colaOps.length;
+  let cls = "", txt = "Cargando…";
+  if (!cfg.url) { cls = "warn"; txt = "Falta configurar el link de la planilla"; }
+  else if (!enLinea() || S.error) {
+    cls = "warn";
+    txt = "Sin conexión · " + (n ? n + (n === 1 ? " cambio guardado" : " cambios guardados") + " en el teléfono, se suben solos al volver la señal" : "mostrando lo último guardado" + (cache.ultima ? " (" + hora(cache.ultima) + ")" : ""));
+  }
+  else if (sincronizando) txt = "Subiendo " + n + (n === 1 ? " cambio…" : " cambios…");
+  else if (n) txt = n + (n === 1 ? " cambio por subir…" : " cambios por subir…");
+  else if (S.cargado) { cls = "ok"; txt = "Sincronizado con la planilla" + (cache.ultima ? " · " + hora(cache.ultima) : ""); }
+  el.className = "sync " + cls;
+  el.innerHTML = "<i></i><span>" + esc(txt) + "</span>";
+}
+
+/* =====================================================================
+   Cálculos y dibujo
+===================================================================== */
+function cuentas() {
+  const c = { inicial: Number(S.dia && S.dia.cajaInicial) || 0, tieneInicial: !!(S.dia && S.dia.cajaInicial !== null && S.dia.cajaInicial !== ""),
+    efectivo: 0, digital: 0, falta: 0, faltaN: 0, ingresos: 0, gastos: 0 };
+  for (const it of S.items) {
+    const m = Number(it.monto) || 0;
+    if (!m) continue;
+    if (it.pago === "pagado") { if ((it.medio || "Efectivo") === "Efectivo") c.efectivo += m; else c.digital += m; }
+    else if (it.pago === "pendiente") { c.falta += m; c.faltaN++; }
+  }
+  for (const mv of S.movs) { const m = Number(mv.monto) || 0; if (mv.tipo === "ingreso") c.ingresos += m; else c.gastos += m; }
+  c.caja = c.inicial + c.efectivo + c.ingresos - c.gastos;
+  return c;
+}
+function listaLocs() {
+  const out = S.locs.map(l => ({ nombre: l.nombre, siempre: l.siempre }));
+  const ya = new Set(out.map(l => norm(l.nombre)));
+  for (const it of S.items) if (it.localidad && !ya.has(norm(it.localidad))) { ya.add(norm(it.localidad)); out.push({ nombre: titulo(it.localidad), siempre: false }); }
+  return out;
+}
+const porCreado = (a, b) => (Number(a.creado) || 0) - (Number(b.creado) || 0);
+function itemsDe(loc) { return S.items.filter(it => norm(it.localidad) === norm(loc)).sort(porCreado); }
+
+const X_SVG = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 3.5 L16.5 16.5 M16.5 3.5 L3.5 16.5" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>';
+
+function chipPago(it) {
+  const m = Number(it.monto) || 0;
+  if (!m) return "";
+  let cls = "pend", txt = plata(m) + " <small>· falta</small>";
+  if (it.pago === "pagado") { cls = "paid"; txt = plata(m) + " <small>· " + esc(it.medio || "Efectivo") + " ✓</small>"; }
+  else if (it.pago === "nocobra") { cls = "no"; txt = plata(m); }
+  return '<button type="button" class="money ' + cls + '" data-act="pago" data-id="' + esc(it.id) + '" aria-label="Cobro de ' + esc(it.nombre) + '">' + txt + "</button>";
+}
+function filaItem(it, conLoc) {
+  const tags = [];
+  if (it.tipo === "retiro") tags.push('<span class="tag retiro">Retirar</span>');
+  if (it.tipo === "cobro") tags.push('<span class="tag cobro">Cobrar</span>');
+  if (it.tipo === "otro") tags.push('<span class="tag">Otro</span>');
+  if (it.pasadoDe) tags.push('<span class="tag pasado">de ' + esc(fechaCorta(it.pasadoDe)) + "</span>");
+  const sub = [conLoc ? titulo(it.localidad) : "", it.comentario || ""].filter(Boolean).join(" · ");
+  return '<li class="it' + (it.hecho ? " done" : "") + '" data-id="' + esc(it.id) + '">' +
+    '<button type="button" class="chk" data-act="toggle" data-id="' + esc(it.id) + '" aria-pressed="' + (it.hecho ? "true" : "false") + '" aria-label="Marcar ' + esc(it.nombre) + ' como hecho">' + X_SVG + "</button>" +
+    '<button type="button" class="body" data-act="edit" data-id="' + esc(it.id) + '"><span class="nm">' + esc(it.nombre) + "</span>" + tags.join("") +
+    (sub ? '<div class="cm">' + esc(sub) + "</div>" : "") + "</button>" + chipPago(it) + "</li>";
+}
+
+let renderPendiente = false;
+function render() {
+  if (arr) { renderPendiente = true; return; }
+  setSync();
+  $("#datelabel").innerHTML = esc(fechaCorta(S.fecha)) + "<small>" + (S.fecha === isoHoy() ? "hoy" : "tocá para volver a hoy") + "</small>";
+  const app = $("#app");
+  const c = cuentas();
+  const paradas = S.items.filter(i => i.tipo !== "retiro"), retiros = S.items.filter(i => i.tipo === "retiro");
+  let h = "";
+  if (!cfg.url) h += '<div class="banner"><b>Falta un paso.</b> Tocá <b>Configurar</b> (abajo de todo) y pegá el link de la planilla que termina en /exec.</div>';
+  if (cfg.url && !S.enTelefono && (S.error || !enLinea())) h += '<div class="banner"><b>Sin conexión.</b> Este día todavía no está guardado en el teléfono. Igual podés cargar cosas: se suben solas cuando vuelva la señal.</div>';
+
+  h += '<section class="resumen" aria-label="Resumen del día">' +
+    '<div class="stat"><b>' + paradas.filter(i => i.hecho).length + "/" + paradas.length + "</b><span>paradas hechas</span></div>" +
+    '<div class="stat"><b>' + retiros.filter(i => i.hecho).length + "/" + retiros.length + "</b><span>retiros</span></div>" +
+    '<div class="stat ' + (c.falta ? "warn" : "") + '"><b>' + plata(c.falta) + "</b><span>falta cobrar" + (c.faltaN ? " (" + c.faltaN + ")" : "") + "</span></div>" +
+    '<div class="stat caja"><b>' + plata(c.caja) + "</b><span>caja en efectivo</span></div></section>";
+
+  // caja
+  h += '<section class="card" aria-labelledby="t-caja"><h2><span class="tagloc dark" id="t-caja">Caja</span><span class="caja-total">' + plata(c.caja) + "</span></h2><div class=\"lines\">";
+  h += '<div class="line"><span class="lbl">Caja al salir' + (c.tieneInicial ? "" : " <small>todavía no la cargaste</small>") + '</span><span class="val">' + plata(c.inicial) + '</span><button type="button" class="btn small ghost" data-act="inicial">Cambiar</button></div>';
+  h += '<div class="line"><span class="lbl">Cobrado en efectivo</span><span class="val plus">+ ' + plata(c.efectivo) + "</span></div>";
+  for (const mv of S.movs.slice().sort(porCreado)) {
+    const ing = mv.tipo === "ingreso";
+    h += '<div class="line sub"><span class="lbl">' + esc(mv.concepto || (ing ? "Ingreso" : "Gasto")) + '</span><span class="val ' + (ing ? "plus" : "minus") + '">' + (ing ? "+ " : "− ") + plata(mv.monto) +
+      '</span><button type="button" class="x" data-act="delmov" data-id="' + esc(mv.id) + '" aria-label="Borrar ' + esc(mv.concepto) + '">×</button></div>';
+  }
+  if (c.digital) h += '<div class="line"><span class="lbl">Cobrado por MP / transferencia <small>no entra en la caja</small></span><span class="val">' + plata(c.digital) + "</span></div>";
+  h += '</div><div class="actions"><button type="button" class="btn" data-act="mov" data-tipo="gasto">− Pagamos algo</button><button type="button" class="btn" data-act="mov" data-tipo="ingreso">+ Entró plata</button></div></section>';
+
+  // localidades
+  const ocultas = [];
+  for (const l of listaLocs()) {
+    const its = itemsDe(l.nombre);
+    if (!its.length && !l.siempre && !S.otras) { ocultas.push(l.nombre); continue; }
+    const hechos = its.filter(i => i.hecho).length, nRet = its.filter(i => i.tipo === "retiro").length;
+    const res = its.length ? hechos + "/" + its.length + " hechas" + (nRet ? " · " + nRet + " para retirar" : "") : "nada cargado";
+    h += '<section class="card' + (its.length ? "" : " mini") + '" aria-label="' + esc(l.nombre) + '"><h2><span class="tagloc">' + esc(l.nombre) + "</span><small>" + esc(res) + "</small>" +
+      '<button type="button" class="btn small add" data-act="add" data-loc="' + esc(l.nombre) + '">+ Agregar</button></h2>';
+    if (its.length) h += '<ul class="items" data-loc="' + esc(l.nombre) + '">' + its.map(i => filaItem(i, false)).join("") + "</ul>";
+    h += "</section>";
+  }
+  if (ocultas.length || S.otras) h += '<div class="toggle-otras"><button type="button" class="btn ghost" data-act="otras">' + (S.otras ? "Ocultar las localidades sin nada" : "Ver también " + esc(ocultas.join(", "))) + "</button></div>";
+
+  if (retiros.length) {
+    h += '<section class="card" aria-labelledby="t-ret"><h2><span class="tagloc dark" id="t-ret">Retirar</span><small>' + retiros.filter(i => i.hecho).length + "/" + retiros.length + "</small></h2>" +
+      '<ul class="items">' + retiros.slice().sort(porCreado).map(i => filaItem(i, true)).join("") + "</ul></section>";
+  }
+
+  const conPlata = S.items.filter(i => Number(i.monto) > 0).sort(porCreado);
+  h += '<section class="card" aria-labelledby="t-pago"><h2><span class="tagloc dark" id="t-pago">Pagos</span><small>cobrado ' + plata(c.efectivo + c.digital) + " · falta " + plata(c.falta) + "</small></h2>";
+  if (!conPlata.length) h += '<p class="empty">Nadie con monto cargado. Al agregar una parada podés poner cuánto tiene que pagar.</p>';
+  for (const it of conPlata) h += '<div class="cobro-row"><div class="who"><b>' + esc(it.nombre) + "</b><small>" + esc(titulo(it.localidad)) + (it.comentario ? " · " + esc(it.comentario) : "") + "</small></div>" + chipPago(it) + "</div>";
+  h += "</section>";
+
+  const deben = S.deben.slice().sort((a, b) => a.fecha < b.fecha ? 1 : -1);
+  if (deben.length) {
+    const tot = deben.reduce((a, i) => a + (Number(i.monto) || 0), 0);
+    h += '<section class="card" aria-labelledby="t-deben"><h2><span class="tagloc dark" id="t-deben">Deben de otros días</span><small>' + plata(tot) + "</small></h2>";
+    for (const it of deben) h += '<div class="cobro-row"><div class="who"><b>' + esc(it.nombre) + "</b><small>" + esc(fechaCorta(it.fecha)) + " · " + esc(titulo(it.localidad)) + (it.comentario ? " · " + esc(it.comentario) : "") + "</small></div>" + chipPago(it) + "</div>";
+    h += "</section>";
+  }
+
+  const sinHacer = S.items.filter(i => !i.hecho).length;
+  h += '<div class="foot"><button type="button" class="btn" data-act="pasar"' + (sinHacer ? "" : " disabled") + ">Pasar " + sinHacer + " sin hacer al " + esc(fechaCorta(sumarDias(S.fecha, 1))) + "</button>" +
+    '<button type="button" class="btn" data-act="copiar">Copiar resumen (WhatsApp)</button><button type="button" class="btn" data-act="locs">Localidades</button>' +
+    '<button type="button" class="btn" data-act="config">Configurar</button>' +
+    (instalarEvt ? '<button type="button" class="btn primary" data-act="instalar">Instalar app en este celular</button>' : "") + "</div>" +
+    '<p class="ayuda-orden">Para cambiar el orden: mantené apretada una parada y arrastrala arriba o abajo. También podés tocarla y usar Subir / Bajar.</p>';
+  app.innerHTML = h;
+}
+
+/* =====================================================================
+   Hojitas (ventanas)
+===================================================================== */
+let dlgClose = null;
+function abrir(html, onMount) {
+  const ov = $("#overlay"), dlg = $("#dlg");
+  dlg.innerHTML = html; ov.hidden = false;
+  const prev = document.activeElement;
+  dlgClose = () => { ov.hidden = true; dlg.innerHTML = ""; dlgClose = null; try { prev && prev.focus && prev.focus(); } catch (e) {} };
+  if (onMount) onMount(dlg);
+  const first = dlg.querySelector("input, select, textarea, button");
+  if (first) setTimeout(() => first.focus(), 30);
+}
+function cerrar() { if (dlgClose) dlgClose(); }
+$("#overlay").addEventListener("click", e => { if (e.target.id === "overlay") cerrar(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && dlgClose) cerrar(); });
+
+function segHTML(id, opts, val) {
+  return '<div class="seg" id="' + id + '" role="group">' + opts.map(o => '<button type="button" data-v="' + esc(o[0]) + '" aria-pressed="' + (o[0] === val ? "true" : "false") + '">' + esc(o[1]) + "</button>").join("") + "</div>";
+}
+function segBind(root, id, onChange) {
+  const g = root.querySelector("#" + id);
+  g.addEventListener("click", e => {
+    const b = e.target.closest("button[data-v]"); if (!b) return;
+    g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    if (onChange) onChange(b.dataset.v);
+  });
+  return () => { const b = g.querySelector('button[aria-pressed="true"]'); return b ? b.dataset.v : ""; };
+}
+const TIPOS = [["entrega", "Entregar / visitar"], ["retiro", "Retirar"], ["cobro", "Cobrar"], ["otro", "Otro"]];
+const PAGOS = [["pendiente", "Falta cobrar"], ["Efectivo", "Pagó efectivo"], ["MP", "Pagó MP"], ["Transferencia", "Pagó transferencia"], ["nocobra", "No cobra"]];
+function pagoValor(it) { if (!it) return "pendiente"; if (it.pago === "pagado") return it.medio || "Efectivo"; if (it.pago === "nocobra") return "nocobra"; return "pendiente"; }
+function pagoDatos(v, monto) {
+  if (!(monto > 0)) return { pago: "", medio: "" };
+  if (v === "pendiente") return { pago: "pendiente", medio: "" };
+  if (v === "nocobra") return { pago: "nocobra", medio: "" };
+  return { pago: "pagado", medio: v };
+}
+
+function hojaItem(it, locDefault) {
+  const nuevo = !it;
+  const locs = listaLocs().map(l => l.nombre);
+  const locSel = it ? titulo(it.localidad) : locDefault;
+  if (locSel && !locs.some(l => norm(l) === norm(locSel))) locs.push(locSel);
+  abrir('<h3 id="dlg-title">' + (nuevo ? "Agregar en " + esc(locSel) : "Editar parada") + "</h3>" +
+    '<div class="fld"><label for="f-nombre">Cliente / lugar</label><input id="f-nombre" autocomplete="off" value="' + esc(it ? it.nombre : "") + '" placeholder="Ej: Tecnova, Cedebi (Griselda)"></div>' +
+    '<div class="fld"><span class="lab">Qué hay que hacer</span>' + segHTML("f-tipo", TIPOS, it ? (it.tipo || "entrega") : "entrega") + "</div>" +
+    '<div class="fld"><label for="f-com">Comentario</label><textarea id="f-com" placeholder="Ej: dejar en la heladería, llamar antes de ir">' + esc(it ? it.comentario : "") + "</textarea></div>" +
+    '<div class="fld"><label for="f-monto">Monto a cobrar (opcional)</label><input id="f-monto" inputmode="decimal" autocomplete="off" value="' + (it && Number(it.monto) ? esc(String(it.monto)) : "") + '" placeholder="Ej: 13000 o 13k"></div>' +
+    '<div class="fld"><span class="lab">¿Pagó?</span>' + segHTML("f-pago", PAGOS, pagoValor(it)) + "</div>" +
+    '<div class="fld"><label for="f-loc">Localidad</label><select id="f-loc">' + locs.map(l => "<option" + (norm(l) === norm(locSel) ? " selected" : "") + ">" + esc(l) + "</option>").join("") + "</select></div>" +
+    (nuevo ? "" : '<div class="fld"><span class="lab">Orden dentro de ' + esc(locSel) + '</span><div class="seg"><button type="button" id="f-up">↑ Subir</button><button type="button" id="f-down">↓ Bajar</button></div></div>') +
+    '<p class="hint" id="f-err" role="alert"></p><div class="actions">' + (nuevo ? "" : '<button type="button" class="btn danger left" id="f-del">Borrar</button>') +
+    '<button type="button" class="btn ghost" id="f-cancel">Cancelar</button><button type="button" class="btn primary" id="f-ok">' + (nuevo ? "Agregar" : "Guardar") + "</button></div>",
+    root => {
+      const getTipo = segBind(root, "f-tipo"), getPago = segBind(root, "f-pago");
+      root.querySelector("#f-cancel").onclick = cerrar;
+      const ok = () => {
+        const nombre = root.querySelector("#f-nombre").value.trim(), err = root.querySelector("#f-err");
+        if (!nombre) { err.textContent = "Escribí el nombre del cliente o del lugar."; root.querySelector("#f-nombre").focus(); return; }
+        const monto = parseMonto(root.querySelector("#f-monto").value);
+        if (Number.isNaN(monto)) { err.textContent = "El monto no se entiende. Escribilo así: 13000, 13.000 o 13k."; return; }
+        const p = pagoDatos(getPago(), monto || 0);
+        const obj = Object.assign({}, it || { id: nuevoId("p"), fecha: S.fecha, hecho: false, creado: Date.now(), pasadoDe: "" }, {
+          nombre, tipo: getTipo() || "entrega", comentario: root.querySelector("#f-com").value.trim(), monto: monto || 0, pago: p.pago, medio: p.medio,
+          localidad: root.querySelector("#f-loc").value });
+        cerrar();
+        if (nuevo) S.items.push(obj); else Object.assign(it, obj);
+        render();
+        guardar("guardarItem", obj).then(r => { if (r && nuevo) toast("Agregado en " + obj.localidad + "."); });
+      };
+      root.querySelector("#f-ok").onclick = ok;
+      root.querySelector("#f-nombre").addEventListener("keydown", e => { if (e.key === "Enter") ok(); });
+      const up = root.querySelector("#f-up"), down = root.querySelector("#f-down");
+      if (up) up.onclick = () => { cerrar(); moverUno(it, -1); };
+      if (down) down.onclick = () => { cerrar(); moverUno(it, 1); };
+      const del = root.querySelector("#f-del");
+      if (del) {
+        let armado = false;
+        del.onclick = () => {
+          if (!armado) { armado = true; del.textContent = "Tocá de nuevo para borrar"; return; }
+          cerrar();
+          S.items = S.items.filter(x => x.id !== it.id); render();
+          guardar("borrarItem", it.id).then(r => { if (r) toast("Borrado."); });
+        };
+      }
+    });
+}
+
+function hojaPago(it) {
+  abrir('<h3 id="dlg-title">' + esc(it.nombre) + " · " + plata(it.monto) + '</h3><p class="hint">' + esc(titulo(it.localidad)) + " · " + esc(fechaCorta(it.fecha)) + "</p>" +
+    '<div class="fld"><span class="lab">¿Pagó?</span>' + segHTML("p-pago", PAGOS, pagoValor(it)) + '</div><div class="actions"><button type="button" class="btn ghost" id="p-cancel">Cerrar</button></div>',
+    root => {
+      root.querySelector("#p-cancel").onclick = cerrar;
+      segBind(root, "p-pago", v => {
+        cerrar();
+        const p = pagoDatos(v, Number(it.monto) || 0);
+        it.pago = p.pago; it.medio = p.medio;
+        if (p.pago !== "pendiente") S.deben = S.deben.filter(x => x.id !== it.id);
+        render();
+        guardar("guardarItem", it).then(r => { if (r) toast(p.pago === "pagado" ? it.nombre + " pagó (" + p.medio + ")." : p.pago === "nocobra" ? "Marcado: no cobra." : "Queda pendiente de cobro."); });
+      });
+    });
+}
+
+function hojaMov(tipo) {
+  const gasto = tipo === "gasto";
+  const rapidos = gasto ? ["Transporte", "Pago por cliente: ", "Combustible", "Comida"] : ["Nos dieron para pagar: ", "Cambio", "Otro ingreso"];
+  abrir('<h3 id="dlg-title">' + (gasto ? "Pagamos algo" : "Entró plata") + '</h3><div class="seg" style="margin-bottom:12px">' +
+    rapidos.map(r => '<button type="button" data-r="' + esc(r) + '">' + esc(r.replace(/: $/, "")) + "</button>").join("") + "</div>" +
+    '<div class="fld"><label for="m-con">Concepto</label><input id="m-con" autocomplete="off" placeholder="' + (gasto ? "Ej: Pago por cliente Tecnova, transporte a Ramona" : "Ej: Edu nos dio para pagarle a Cecom") + '"></div>' +
+    '<div class="fld"><label for="m-monto">Monto</label><input id="m-monto" inputmode="decimal" autocomplete="off" placeholder="Ej: 15000 o 15k"></div>' +
+    '<p class="hint">' + (gasto ? "Se resta de la caja en efectivo." : "Se suma a la caja en efectivo.") + '</p><p class="hint" id="m-err" role="alert"></p>' +
+    '<div class="actions"><button type="button" class="btn ghost" id="m-cancel">Cancelar</button><button type="button" class="btn primary" id="m-ok">Guardar</button></div>',
+    root => {
+      const con = root.querySelector("#m-con");
+      root.querySelectorAll("button[data-r]").forEach(b => b.onclick = () => { con.value = b.dataset.r; con.focus(); });
+      root.querySelector("#m-cancel").onclick = cerrar;
+      const ok = () => {
+        const monto = parseMonto(root.querySelector("#m-monto").value);
+        if (!(monto > 0)) { root.querySelector("#m-err").textContent = "Poné el monto (ej: 15000)."; root.querySelector("#m-monto").focus(); return; }
+        const mov = { id: nuevoId("m"), fecha: S.fecha, tipo, concepto: con.value.trim().replace(/:\s*$/, "") || (gasto ? "Gasto" : "Ingreso"), monto, creado: Date.now() };
+        cerrar(); S.movs.push(mov); render(); guardar("guardarMov", mov);
+      };
+      root.querySelector("#m-ok").onclick = ok;
+      root.querySelector("#m-monto").addEventListener("keydown", e => { if (e.key === "Enter") ok(); });
+    });
+}
+
+function hojaInicial() {
+  const c = cuentas();
+  const ayerF = sumarDias(S.fecha, -1);
+  abrir('<h3 id="dlg-title">Caja al salir</h3><p class="hint">Lo que llevás en efectivo al arrancar el ' + esc(fechaCorta(S.fecha)) + ".</p>" +
+    '<div class="fld"><label for="i-monto">Monto</label><input id="i-monto" inputmode="decimal" autocomplete="off" value="' + (c.tieneInicial ? esc(String(c.inicial)) : "") + '" placeholder="Ej: 77000"></div>' +
+    '<div class="actions" style="justify-content:flex-start"><button type="button" class="btn small" id="i-ayer" disabled>Buscando lo que quedó el día anterior…</button></div>' +
+    '<p class="hint" id="i-err" role="alert"></p><div class="actions"><button type="button" class="btn ghost" id="i-cancel">Cancelar</button><button type="button" class="btn primary" id="i-ok">Guardar</button></div>',
+    root => {
+      const inp = root.querySelector("#i-monto"), ayer = root.querySelector("#i-ayer");
+      cajaFinalApp(ayerF).then(v => {
+        if (v === null || v === undefined) { ayer.textContent = "El día anterior no tiene caja cargada"; return; }
+        ayer.disabled = false; ayer.textContent = "Usar lo que quedó el " + fechaCorta(ayerF) + ": " + plata(v);
+        ayer.onclick = () => { inp.value = String(Math.round(v)); inp.focus(); };
+      }).catch(() => { ayer.textContent = "No se pudo leer el día anterior"; });
+      root.querySelector("#i-cancel").onclick = cerrar;
+      const ok = () => {
+        const v = parseMonto(inp.value);
+        if (Number.isNaN(v)) { root.querySelector("#i-err").textContent = "El monto no se entiende. Ej: 77000 o 77.000."; return; }
+        cerrar(); S.dia = { fecha: S.fecha, cajaInicial: v }; render(); guardar("guardarDia", S.fecha, v);
+      };
+      root.querySelector("#i-ok").onclick = ok;
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") ok(); });
+    });
+}
+
+function hojaLocs() {
+  const lista = S.locs.map(l => ({ nombre: l.nombre, siempre: l.siempre }));
+  const pintar = root => {
+    root.querySelector("#l-lista").innerHTML = lista.map((l, i) =>
+      '<div class="locrow"><span class="nm2">' + esc(l.nombre) + '</span><label><input type="checkbox" data-i="' + i + '" data-k="siempre"' + (l.siempre ? " checked" : "") + "> siempre</label>" +
+      '<button type="button" class="mini-btn" data-i="' + i + '" data-k="up" aria-label="Subir ' + esc(l.nombre) + '">↑</button>' +
+      '<button type="button" class="mini-btn" data-i="' + i + '" data-k="down" aria-label="Bajar ' + esc(l.nombre) + '">↓</button>' +
+      '<button type="button" class="mini-btn" data-i="' + i + '" data-k="del" aria-label="Quitar ' + esc(l.nombre) + '">×</button></div>').join("") || '<p class="empty">Sin localidades.</p>';
+  };
+  abrir('<h3 id="dlg-title">Localidades</h3><p class="hint">El orden es el de la ruta. Las de "siempre" aparecen todos los días; las otras sólo cuando tienen algo cargado.</p><div id="l-lista"></div>' +
+    '<div class="fld" style="margin-top:12px"><label for="l-nueva">Agregar localidad</label><input id="l-nueva" autocomplete="off" placeholder="Ej: Humberto Primo"></div>' +
+    '<div class="actions" style="justify-content:flex-start;margin-top:-4px"><button type="button" class="btn small" id="l-add">Agregar</button></div>' +
+    '<div class="actions"><button type="button" class="btn ghost" id="l-cancel">Cancelar</button><button type="button" class="btn primary" id="l-ok">Guardar</button></div>',
+    root => {
+      pintar(root);
+      root.querySelector("#l-lista").addEventListener("click", e => {
+        const b = e.target.closest("button[data-k]"); if (!b) return;
+        const i = +b.dataset.i;
+        if (b.dataset.k === "up" && i > 0) [lista[i - 1], lista[i]] = [lista[i], lista[i - 1]];
+        if (b.dataset.k === "down" && i < lista.length - 1) [lista[i + 1], lista[i]] = [lista[i], lista[i + 1]];
+        if (b.dataset.k === "del") lista.splice(i, 1);
+        pintar(root);
+      });
+      root.querySelector("#l-lista").addEventListener("change", e => { const c = e.target.closest("input[data-k]"); if (c) lista[+c.dataset.i].siempre = c.checked; });
+      const add = () => {
+        const inp = root.querySelector("#l-nueva"), n = titulo(inp.value);
+        if (!n) return;
+        if (!lista.some(l => norm(l.nombre) === norm(n))) lista.push({ nombre: n, siempre: false });
+        inp.value = ""; pintar(root); inp.focus();
+      };
+      root.querySelector("#l-add").onclick = add;
+      root.querySelector("#l-nueva").addEventListener("keydown", e => { if (e.key === "Enter") add(); });
+      root.querySelector("#l-cancel").onclick = cerrar;
+      root.querySelector("#l-ok").onclick = () => { cerrar(); S.locs = lista; render(); guardar("guardarLocs", lista).then(r => { if (r) toast("Localidades guardadas."); }); };
+    });
+}
+
+function hojaConfirmar(t, texto, boton, fn) {
+  abrir('<h3 id="dlg-title">' + esc(t) + "</h3><p>" + esc(texto) + '</p><div class="actions"><button type="button" class="btn ghost" id="c-no">Cancelar</button><button type="button" class="btn primary" id="c-si">' + esc(boton) + "</button></div>",
+    root => { root.querySelector("#c-no").onclick = cerrar; root.querySelector("#c-si").onclick = () => { cerrar(); fn(); }; });
+}
+
+function pedirClave() {
+  if (dlgClose) return;
+  abrir('<h3 id="dlg-title">Clave</h3><p class="hint">Escribí la clave de la hoja de ruta.</p><div class="fld"><label for="k-in">Clave</label><input id="k-in" type="password" autocomplete="current-password"></div>' +
+    '<div class="actions"><button type="button" class="btn primary" id="k-ok">Entrar</button></div>',
+    root => {
+      const ok = () => { cfg.clave = clave = root.querySelector("#k-in").value.trim(); guardarJSON(CFG_KEY, cfg); cerrar(); colaOps.length ? sincronizar() : cargar(true); };
+      root.querySelector("#k-ok").onclick = ok;
+      root.querySelector("#k-in").addEventListener("keydown", e => { if (e.key === "Enter") ok(); });
+    });
+}
+
+function textoResumen() {
+  const c = cuentas();
+  const L = ["RB COMISIONES · HOJA DE RUTA · " + fechaCorta(S.fecha), ""];
+  for (const l of listaLocs()) {
+    const its = itemsDe(l.nombre);
+    if (!its.length) continue;
+    L.push(l.nombre.toUpperCase() + ":");
+    for (const i of its) {
+      let s = (i.hecho ? "[x] " : "[ ] ") + (i.tipo === "retiro" ? "RETIRAR " : "") + i.nombre;
+      if (i.comentario) s += " (" + i.comentario + ")";
+      if (Number(i.monto) > 0) s += " " + plata(i.monto) + (i.pago === "pagado" ? " pagó " + (i.medio || "Efectivo") : i.pago === "nocobra" ? " no cobra" : " FALTA COBRAR");
+      L.push("  " + s);
+    }
+  }
+  L.push("", "CAJA: al salir " + plata(c.inicial) + " + efectivo " + plata(c.efectivo) + (c.ingresos ? " + ingresos " + plata(c.ingresos) : "") + (c.gastos ? " - pagos " + plata(c.gastos) : "") + " = " + plata(c.caja));
+  for (const m of S.movs) L.push("  " + (m.tipo === "ingreso" ? "+ " : "- ") + (m.concepto || "") + " " + plata(m.monto));
+  if (c.digital) L.push("MP / transferencia: " + plata(c.digital));
+  if (c.falta) L.push("FALTA COBRAR: " + plata(c.falta));
+  return L.join("\n");
+}
+
+/* =====================================================================
+   Cambiar el orden de las paradas
+   El orden se guarda en "creado" (la planilla ya tiene esa columna).
+===================================================================== */
+/* guarda el orden nuevo de una localidad: ids = cómo quedó la lista */
+function aplicarOrden(ids, movidoId) {
+  const lista = ids.map(id => S.items.find(i => i.id === id)).filter(Boolean);
+  const k = lista.findIndex(i => i.id === movidoId);
+  if (k < 0 || lista.length < 2) return;
+  const prev = lista[k - 1], next = lista[k + 1], it = lista[k];
+  const cp = prev ? Number(prev.creado) || 0 : null, cn = next ? Number(next.creado) || 0 : null;
+  let cambios = [];
+  if (prev && next && cn - cp > 0.01) { it.creado = (cp + cn) / 2; cambios = [it]; }
+  else if (!prev && next) { it.creado = cn - 1000; cambios = [it]; }
+  else if (prev && !next) { it.creado = cp + 1000; cambios = [it]; }
+  else {
+    // sin lugar entre los dos: se renumera toda la localidad
+    const base = Math.min.apply(null, lista.map(i => Number(i.creado) || Date.now()));
+    lista.forEach((x, j) => { const v = base + j * 1000; if (Number(x.creado) !== v) { x.creado = v; cambios.push(x); } });
+  }
+  render();
+  cambios.forEach(x => guardar("guardarItem", x));
+  toast("Orden guardado.");
+}
+/* Subir / Bajar desde la ventana de editar */
+function moverUno(it, dir) {
+  const ids = itemsDe(it.localidad).map(i => i.id);
+  const k = ids.indexOf(it.id), j = k + dir;
+  if (k < 0 || j < 0 || j >= ids.length) { toast(dir < 0 ? "Ya está primera." : "Ya está última."); return; }
+  ids.splice(k, 1); ids.splice(j, 0, it.id);
+  aplicarOrden(ids, it.id);
+}
+
+/* mantener apretado y arrastrar (celular y PC) */
+let arr = null, espera = null, tragarClick = false;
+const ESPERA_MS = 400;
+function empezarEspera(li, x, y) {
+  cancelarEspera();
+  const ul = li.parentElement;
+  if (!ul || !ul.dataset.loc || ul.children.length < 2) return;
+  espera = { li, x, y, t: setTimeout(() => iniciarArrastre(li, y), ESPERA_MS) };
+}
+function cancelarEspera() { if (espera) { clearTimeout(espera.t); espera = null; } }
+function iniciarArrastre(li, y) {
+  espera = null;
+  const r = li.getBoundingClientRect();
+  const hueco = document.createElement("li");
+  hueco.className = "hueco";
+  hueco.style.height = r.height + "px";
+  li.parentElement.insertBefore(hueco, li);
+  arr = { li, ul: li.parentElement, hueco, dy: y - r.top, antes: Array.from(li.parentElement.children).filter(x => x !== hueco).map(x => x.dataset.id) };
+  li.classList.add("arrastrando");
+  li.style.width = r.width + "px"; li.style.left = r.left + "px"; li.style.top = r.top + "px";
+  document.body.classList.add("moviendo");
+  tragarClick = true;
+  try { navigator.vibrate && navigator.vibrate(30); } catch (e) {}
+}
+function moverArrastre(y) {
+  if (!arr) return;
+  arr.li.style.top = (y - arr.dy) + "px";
+  const hermanos = Array.from(arr.ul.children).filter(x => x !== arr.li && x !== arr.hueco);
+  let antesDe = null;
+  for (const h of hermanos) { const r = h.getBoundingClientRect(); if (y < r.top + r.height / 2) { antesDe = h; break; } }
+  if (antesDe) arr.ul.insertBefore(arr.hueco, antesDe); else arr.ul.appendChild(arr.hueco);
+  if (y < 70) window.scrollBy(0, -12); else if (y > window.innerHeight - 70) window.scrollBy(0, 12);
+}
+function soltarArrastre() {
+  if (!arr) return;
+  const { li, ul, hueco, antes } = arr;
+  ul.insertBefore(li, hueco); hueco.remove();
+  li.classList.remove("arrastrando"); li.style.width = li.style.left = li.style.top = "";
+  document.body.classList.remove("moviendo");
+  const ids = Array.from(ul.children).map(x => x.dataset.id);
+  arr = null;
+  setTimeout(() => { tragarClick = false; }, 350);
+  if (ids.join() !== antes.join()) aplicarOrden(ids, li.dataset.id);
+  else if (renderPendiente) { renderPendiente = false; render(); }
+  if (renderPendiente) { renderPendiente = false; render(); }
+}
+function itDesde(target) {
+  if (target.closest(".chk, .money")) return null;   // el cuadradito y el monto siguen funcionando normal
+  const li = target.closest("li.it");
+  return li && li.closest("ul.items[data-loc]") ? li : null;
+}
+/* celular */
+document.addEventListener("touchstart", e => {
+  if (e.touches.length !== 1) { cancelarEspera(); return; }
+  const li = itDesde(e.target); if (!li) return;
+  empezarEspera(li, e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: true });
+document.addEventListener("touchmove", e => {
+  const t = e.touches[0];
+  if (arr) { e.preventDefault(); moverArrastre(t.clientY); return; }
+  if (espera && (Math.abs(t.clientX - espera.x) > 10 || Math.abs(t.clientY - espera.y) > 10)) cancelarEspera();
+}, { passive: false });
+document.addEventListener("touchend", () => { cancelarEspera(); soltarArrastre(); });
+document.addEventListener("touchcancel", () => { cancelarEspera(); soltarArrastre(); });
+document.addEventListener("contextmenu", e => { if (arr || espera) e.preventDefault(); });
+/* PC (mouse) */
+document.addEventListener("mousedown", e => {
+  if (e.button !== 0) return;
+  const li = itDesde(e.target); if (!li) return;
+  empezarEspera(li, e.clientX, e.clientY);
+});
+document.addEventListener("mousemove", e => {
+  if (arr) { e.preventDefault(); moverArrastre(e.clientY); return; }
+  if (espera && (Math.abs(e.clientX - espera.x) > 6 || Math.abs(e.clientY - espera.y) > 6)) cancelarEspera();
+});
+document.addEventListener("mouseup", () => { cancelarEspera(); soltarArrastre(); });
+/* después de arrastrar no se abre la ventana de editar */
+document.addEventListener("click", e => { if (tragarClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+/* =====================================================================
+   Configurar (link de la planilla y clave) e instalar la app
+===================================================================== */
+function hojaConfig(primera) {
+  abrir('<h3 id="dlg-title">' + (primera ? "Conectar con la planilla" : "Configurar") + "</h3>" +
+    '<p class="hint">Pegá el link de la planilla: es el de Apps Script que termina en <b>/exec</b> (el que usabas hasta ahora). Se hace una sola vez en cada celular o PC.</p>' +
+    '<div class="fld"><label for="c-url">Link /exec</label><input id="c-url" autocomplete="off" inputmode="url" value="' + esc(cfg.url) + '" placeholder="https://script.google.com/macros/s/…/exec"></div>' +
+    '<div class="fld"><label for="c-clave">Clave (si le pusiste una)</label><input id="c-clave" type="password" autocomplete="current-password" value="' + esc(cfg.clave) + '"></div>' +
+    '<p class="hint" id="c-msg" role="alert"></p>' +
+    '<div class="actions">' + (primera ? "" : '<button type="button" class="btn ghost" id="c-cancel">Cancelar</button>') + '<button type="button" class="btn primary" id="c-ok">Probar y guardar</button></div>' +
+    (colaOps.length ? '<p class="hint" style="margin-top:12px">Hay ' + colaOps.length + ' cambios guardados en el teléfono esperando para subir.</p>' : ""),
+    root => {
+      const c = root.querySelector("#c-cancel"); if (c) c.onclick = cerrar;
+      const msg = root.querySelector("#c-msg"), btn = root.querySelector("#c-ok");
+      btn.onclick = async () => {
+        const url = root.querySelector("#c-url").value.trim(), cl = root.querySelector("#c-clave").value.trim();
+        if (!/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec(\?.*)?$/.test(url)) { msg.textContent = "Ese link no es el de Apps Script. Tiene que empezar con https://script.google.com/ y terminar en /exec."; return; }
+        const antes = { url: cfg.url, clave: cfg.clave };
+        cfg.url = url; cfg.clave = clave = cl;
+        btn.disabled = true; msg.textContent = "Probando…";
+        try {
+          await llamar("version", []);
+          guardarJSON(CFG_KEY, cfg); cerrar(); toast("Conectado con la planilla."); colaOps.length ? sincronizar() : cargar(true);
+        } catch (e) {
+          if (esClave(e)) msg.textContent = "La clave no es correcta.";
+          else if (e && e.server) msg.textContent = "La planilla respondió con un error: " + e.message + ". ¿Pegaste el Code.gs nuevo y publicaste la versión nueva?";
+          else if (!enLinea()) { guardarJSON(CFG_KEY, cfg); cerrar(); toast("Guardado. Se va a conectar cuando haya señal."); return; }
+          else msg.textContent = "No se pudo conectar. Revisá el link y que la implementación sea para \"Cualquier persona\".";
+          if (!(e && e.server) || esClave(e)) { cfg.url = antes.url; cfg.clave = clave = antes.clave; }
+          btn.disabled = false;
+        }
+      };
+    });
+}
+let instalarEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); instalarEvt = e; render(); });
+window.addEventListener("appinstalled", () => { instalarEvt = null; toast("App instalada."); render(); });
+if ("serviceWorker" in navigator) window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+
+/* =====================================================================
+   Clicks
+===================================================================== */
+function irA(f) { S.fecha = f; S.cargado = false; cargar(); }
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]");
+  if (!b || b.closest("#dlg")) return;
+  const act = b.dataset.act, id = b.dataset.id;
+  const it = id ? (S.items.find(i => i.id === id) || S.deben.find(i => i.id === id)) : null;
+  switch (act) {
+    case "prev": irA(sumarDias(S.fecha, -1)); break;
+    case "next": irA(sumarDias(S.fecha, 1)); break;
+    case "today": if (S.fecha !== isoHoy()) irA(isoHoy()); else cargar(); break;
+    case "add": hojaItem(null, b.dataset.loc); break;
+    case "edit": if (it) hojaItem(it); break;
+    case "pago": if (it) hojaPago(it); break;
+    case "toggle": if (it) { it.hecho = !it.hecho; render(); guardar("guardarItem", it); } break;
+    case "mov": hojaMov(b.dataset.tipo); break;
+    case "delmov": {
+      const mv = S.movs.find(m => m.id === id);
+      if (mv) hojaConfirmar("Borrar movimiento", "¿Borrar \"" + (mv.concepto || "") + "\" de " + plata(mv.monto) + "?", "Borrar", () => { S.movs = S.movs.filter(m => m.id !== mv.id); render(); guardar("borrarMov", mv.id); });
+      break;
+    }
+    case "inicial": hojaInicial(); break;
+    case "locs": hojaLocs(); break;
+    case "config": hojaConfig(false); break;
+    case "instalar": if (instalarEvt) { instalarEvt.prompt(); instalarEvt.userChoice.finally(() => { instalarEvt = null; render(); }); } break;
+    case "otras": S.otras = !S.otras; render(); break;
+    case "pasar": {
+      const pend = S.items.filter(i => !i.hecho), dest = sumarDias(S.fecha, 1), desde = S.fecha;
+      if (!pend.length) break;
+      hojaConfirmar("Pasar lo pendiente", "Las " + pend.length + " cosas sin hacer del " + fechaCorta(desde) + " pasan al " + fechaCorta(dest) + ". Lo que ya hiciste queda en este día.", "Pasar", () => {
+        const ids = pend.map(p => p.id);
+        S.items = S.items.filter(i => i.hecho); render();
+        guardar("pasarPendientes", ids, desde, dest).then(r => { if (r) toast(ids.length + " pasadas al " + fechaCorta(dest) + "."); });
+      });
+      break;
+    }
+    case "copiar": {
+      const txt = textoResumen();
+      try { await navigator.clipboard.writeText(txt); toast("Resumen copiado. Pegalo en WhatsApp."); }
+      catch (err) {
+        abrir('<h3 id="dlg-title">Resumen del día</h3><p class="hint">Seleccioná todo y copialo.</p><textarea class="copybox" id="cp" readonly>' + esc(txt) + '</textarea><div class="actions"><button type="button" class="btn primary" id="cp-ok">Listo</button></div>',
+          root => { root.querySelector("#cp-ok").onclick = cerrar; const t = root.querySelector("#cp"); t.focus(); t.select(); });
+      }
+      break;
+    }
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>
